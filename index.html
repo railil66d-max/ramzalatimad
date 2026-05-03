@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رمز الاعتماد - لحلول الكوادر البشرية</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #1f3d2b;
+    --beige: #f5f0e6;
+    --black: #000000;
+    --gold: #d6c7a1;
+}
+
+body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    color: var(--black);
+    background-image: linear-gradient(rgba(245,240,230,0.9), rgba(245,240,230,0.9)),
+    url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf');
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/* --- تصميم الهيدر والشعار الإبداعي --- */
+nav {
+    background-color: var(--green);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+}
+
+.logo-container {
+    position: relative;
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--beige) 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+/* تأثير اللمعان المتحرك على الأيقونة */
+.logo-container::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.4), transparent);
+    transform: rotate(45deg);
+    animation: shine 4s infinite;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) rotate(45deg); }
+}
+
+.logo-icon-svg {
+    width: 32px;
+    height: 32px;
+    fill: var(--green);
+    z-index: 1;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.brand-name {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--beige);
+    background: linear-gradient(to bottom, #f5f0e6, #d6c7a1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.brand-tagline {
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 1px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--beige);
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--gold);
+}
+
+/* --- Hero --- */
+.hero {
+    text-align: center;
+    padding: 120px 20px;
+    background-image: linear-gradient(rgba(31,61,43,0.7), rgba(31,61,43,0.7)),
+    url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d');
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.hero h1 { font-size: 42px; margin-bottom: 10px; }
+
+/* --- Sections & Cards --- */
+.section { padding: 60px 20px; text-align: center; }
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.card:hover { transform: translateY(-5px); }
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.btn {
+    margin-top: 15px;
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: var(--green);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn:hover { background-color: #2c573d; }
+
+footer {
+    background-color: var(--green);
+    color: var(--beige);
+    text-align: center;
+    padding: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <div class="logo-container">
+            <svg class="logo-icon-svg" viewBox="0 0 24 24">
+                <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M15,16L11,20L8,17L9.4,15.6L11,17.2L13.6,14.6L15,16M13,9V3.5L18.5,9H13Z" />
+            </svg>
+        </div>
+        <div class="logo-text">
+            <span class="brand-name">رمز الاعتماد</span>
+            <span class="brand-tagline">لحلول الكوادر البشرية</span>
+        </div>
+    </div>
+
+    <ul>
+        <li><a href="about.html">من نحن</a></li>
+        <li><a href="employees.html">الموظفين</a></li>
+        <li><a href="contracts.html">العقود</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <h1>هنا تجد الكوادر التي تحقق مشروعك</h1>
+    <p>نربطك بالخبرات المتخصصة ونوفر لك الحلول البشرية التي تضمن تنفيذ أعمالك بكفاءة واحترافية عالية</p>
+</section>
+
+<section class="section">
+    <h2>خدماتنا للأفراد والشركات</h2>
+    <div class="cards">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1573497491208-6b1acb260507?auto=format&fit=crop&q=80&w=600">
+            <h3>التقديم للموظفين</h3>
+            <p>التقديم متاح للموظفين الأفراد المتخصصين للانضمام إلى فرص عمل احترافية تناسب مهاراتهم</p>
+            <a href="#" class="btn">تقديم الآن</a>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&q=80&w=600">
+            <h3>إدارة العقود</h3>
+            <p>نوفر فرق عمل متكاملة لتنفيذ مشاريعك مع إدارة العقود بشكل يضمن الجودة والالتزام</p>
+            <a href="#" class="btn">عرض التفاصيل</a>
+        </div>
+    </div>
+</section>
+
+<!-- قسم ساعات العمل بتوقيت السعودية -->
+<section class="section" style="background-color: rgba(255, 255, 255, 0.6); border-top: 1px solid var(--gold);">
+    <h2>أوقات العمل الرسمي</h2>
+    <div style="max-width: 600px; margin: 0 auto;">
+        <div class="card" style="display: flex; align-items: center; justify-content: center; gap: 30px; padding: 40px; border: 1px solid var(--gold);">
+            <div style="font-size: 50px;">⏰</div>
+            <div style="text-align: right;">
+                <h3 style="color: var(--green); margin: 0 0 10px 0;">نحن متاحون لخدمتكم</h3>
+                <p style="margin: 5px 0;"><strong>الأحد - الخميس:</strong> 09:00 صباحاً - 10:00 مساءً</p>
+                <p style="margin: 5px 0; color: #777;"><strong>الجمعة - السبت:</strong> عطلة نهاية الأسبوع</p>
+                
+                <div id="status-badge" style="display:inline-block; margin-top:10px; padding: 6px 18px; border-radius: 20px; font-size: 14px; font-weight: bold; border: 2px solid;">
+                    جاري التحقق...
+                </div>
+                <p style="font-size: 11px; color: #999; margin-top: 5px;">* التوقيت المعتمد: مكة المكرمة</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 جميع الحقوق محفوظة - رمز الاعتماد لحلول الكوادر البشرية</p>
+    
+<footer>
+    <p>© 2026 جميع الحقوق محفوظة - رمز الاعتماد لحلول الكوادر البشرية</p>
+    <!-- أضف هذا السطر -->
+    <a href="https://ramzalatimad.com" style="color: var(--gold); text-decoration: none; font-size: 14px;">زيارة موقعنا الرئيسي</a>
+</footer>
+<script>
+    function updateSaudiStatus() {
+        const now = new Date();
+        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+        const saudiTime = new Date(utc + (3 * 3600000));
+        
+        const day = saudiTime.getDay(); 
+        const hour = saudiTime.getHours();
+        const badge = document.getElementById('status-badge');
+
+        const isWorkDay = (day >= 0 && day <= 4);
+        const isWorkHour = (hour >= 9 && hour < 22);
+
+        if (isWorkDay && isWorkHour) {
+            badge.innerText = "● مفتوح الآن (متاح)";
+            badge.style.backgroundColor = "#e8f5e9";
+            badge.style.color = "#2e7d32";
+            badge.style.borderColor = "#2e7d32";
+        } else {
+            badge.innerText = "● مغلق حالياً";
+            badge.style.backgroundColor = "#ffebee";
+            badge.style.color = "#c62828";
+            badge.style.borderColor = "#c62828";
+        }
+    }
+    updateSaudiStatus();
+    setInterval(updateSaudiStatus, 60000);
+</script>
+
+</body>
+</html>

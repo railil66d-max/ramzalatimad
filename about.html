@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>من نحن - رمز الاعتماد</title>
+
+<!-- الخطوط -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #1f3d2b;
+    --beige: #f5f0e6;
+    --black: #000;
+    --gold: #d6c7a1;
+}
+
+body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--beige);
+    color: var(--black);
+}
+
+/* --- الهيدر والشعار --- */
+nav {
+    background-color: var(--green);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+}
+
+.logo-container {
+    position: relative;
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--beige) 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+.logo-container::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%; width: 200%; height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.4), transparent);
+    transform: rotate(45deg);
+    animation: shine 4s infinite;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) rotate(45deg); }
+}
+
+.logo-icon-svg {
+    width: 32px;
+    height: 32px;
+    fill: var(--green);
+    z-index: 1;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.brand-name {
+    font-size: 24px;
+    font-weight: 700;
+    background: linear-gradient(to bottom, #f5f0e6, #d6c7a1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.brand-tagline {
+    font-size: 10px;
+    color: var(--gold);
+}
+
+nav a {
+    color: var(--beige);
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+nav a:hover { color: var(--gold); }
+
+/* --- تصميم الرأس الفرعي --- */
+.header-banner {
+    text-align: center;
+    padding: 100px 20px;
+    background-image: linear-gradient(rgba(31,61,43,0.8), rgba(31,61,43,0.8)),
+    url('https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&q=80&w=1200');
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.header-banner h1 { font-size: 42px; margin: 0; }
+
+/* --- المحتوى (توسيط الكلمات) --- */
+.main-container {
+    max-width: 900px;
+    margin: -40px auto 60px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.info-box {
+    background: white;
+    border-radius: 20px;
+    padding: 45px 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    /* توسيط المحتوى داخل الصندوق */
+    text-align: center; 
+    border-bottom: 4px solid var(--gold);
+    transition: 0.3s;
+}
+
+.info-box:hover { transform: translateY(-5px); }
+
+h2 {
+    color: var(--green);
+    font-size: 28px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    /* جعل العنوان يتوسط الصندوق */
+    display: block; 
+}
+
+.info-box p {
+    line-height: 2;
+    font-size: 18px;
+    color: #333;
+    /* تأكيد توسيط النص */
+    text-align: center; 
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-highlight {
+    background: var(--green);
+    color: var(--beige);
+    border-bottom: 4px solid var(--gold);
+}
+
+.contact-highlight h2 { color: var(--gold); }
+.contact-highlight p { color: white; }
+
+footer {
+    background-color: var(--green);
+    color: var(--beige);
+    text-align: center;
+    padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- شريط التنقل -->
+<nav>
+    <div class="logo">
+        <div class="logo-container">
+            <svg class="logo-icon-svg" viewBox="0 0 24 24">
+                <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M15,16L11,20L8,17L9.4,15.6L11,17.2L13.6,14.6L15,16M13,9V3.5L18.5,9H13Z" />
+            </svg>
+        </div>
+        <div class="logo-text">
+            <span class="brand-name">رمز الاعتماد</span>
+            <span class="brand-tagline">لحلول الكوادر البشرية</span>
+        </div>
+    </div>
+    <div>
+        <a href="index.html">الرئيسية</a>
+    </div>
+</nav>
+
+<!-- بانر العنوان -->
+<div class="header-banner">
+    <h1>من نحن</h1>
+    <p>شريككم الموثوق في إدارة الكوادر وبناء المستقبل</p>
+</div>
+
+<!-- المحتوى الرئيسي -->
+<div class="main-container">
+    
+    <div class="info-box">
+        <h2>نبذة عن المكتب</h2>
+        <p>
+            مكتب <strong>رمز الاعتماد</strong> هو كيان مهني متخصص في تقديم خدمات التعاقد مع الشركات وتوفير الكوادر البشرية المؤهلة بأعلى معايير الكفاءة. نحن نعمل كحلقة وصل استراتيجية بين الخبرات المتخصصة وقطاع الأعمال، لضمان تنفيذ المشاريع بذكاء واحترافية.
+        </p>
+    </div>
+
+    <div class="info-box">
+        <h2>رؤيتنا</h2>
+        <p>
+            نسعى لأن نكون الرمز الرائد في حلول الاعتماد والتوظيف بالمملكة، من خلال تقديم نماذج عمل مبتكرة تساهم في تحقيق رؤية المملكة 2030 ودعم استدامة المشاريع عبر قوى عاملة موثوقة.
+        </p>
+    </div>
+
+    <div class="info-box contact-highlight">
+        <h2>بيانات التواصل المباشر</h2>
+        <p>
+            <strong>📞 هاتف التواصل:</strong> <span dir="ltr">0575660374</span><br>
+            <strong>📧 البريد الإلكتروني:</strong> info@ramzalaitemad.com<br>
+            <strong>📍 العنوان:</strong> المملكة العربية السعودية - الرياض
+        </p>
+    </div>
+
+</div>
+
+<!-- الفوتر -->
+<footer>
+    <p>© 2026 جميع الحقوق محفوظة - رمز الاعتماد لحلول الكوادر البشرية</p>
+</footer>
+
+</body>
+</html>
