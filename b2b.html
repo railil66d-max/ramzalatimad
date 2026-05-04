@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طلب تعاقد وكوادر - رمز الاعتماد</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    :root { --green: #1f3d2b; --beige: #f5f0e6; --gold: #d6c7a1; --white: #ffffff; }
+    body { margin: 0; font-family: 'Cairo', sans-serif; background-color: var(--beige); color: #333; }
+    
+    nav { background-color: var(--green); display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--beige); font-weight: 700; font-size: 20px; }
+    .nav-link { color: var(--beige); text-decoration: none; font-weight: 600; }
+
+    .hero-header { text-align: center; padding: 60px 20px; background: var(--green); color: white; }
+    .hero-header p { color: var(--gold); font-size: 18px; }
+
+    .main-content { max-width: 900px; margin: -30px auto 60px; padding: 0 20px; }
+    .card { background: var(--white); border-radius: 20px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-bottom: 5px solid var(--gold); }
+
+    .form-title { background: rgba(214, 199, 161, 0.2); color: var(--green); padding: 10px 20px; border-radius: 8px; font-weight: 700; margin: 25px 0 15px; display: inline-block; }
+    
+    .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .field-group { margin-bottom: 20px; text-align: right; }
+    .field-group label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--green); }
+    
+    input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; font-family: 'Cairo'; box-sizing: border-box; font-size: 14px; }
+    
+    .btn-submit { background-color: var(--green); color: white; padding: 18px 60px; border: none; border-radius: 50px; font-size: 18px; font-weight: 700; cursor: pointer; width: 100%; transition: 0.3s; margin-top: 20px; }
+    .btn-submit:hover { background-color: var(--gold); color: var(--green); transform: translateY(-2px); }
+    .btn-submit:disabled { background-color: #ccc; }
+    
+    #successMessage { display: none; text-align: center; background: #e8f5e9; color: #2e7d32; padding: 30px; border-radius: 15px; font-weight: bold; }
+
+    @media (max-width: 768px) { .input-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html" class="logo">رمز الاعتماد</a>
+    <a href="index.html" class="nav-link">الرئيسية</a>
+</nav>
+
+<div class="hero-header">
+    <h1>نموذج طلب تعاقد الأعمال</h1>
+    <p>حلول متكاملة لتوظيف وإدارة الكوادر البشرية</p>
+</div>
+
+<div class="main-content">
+    <div class="card">
+        <div id="formWrapper">
+            <form id="orderForm">
+                
+                <div class="form-title">بيانات المنشأة والاتصال</div>
+                <div class="input-grid">
+                    <div class="field-group">
+                        <label>اسم الشركة / المؤسسة</label>
+                        <input type="text" name="الشركة" placeholder="أدخل اسم المنشأة" required>
+                    </div>
+                    <div class="field-group">
+                        <label>المسؤول عن التعاقد</label>
+                        <input type="text" name="المسؤول" placeholder="الاسم الكامل للمسؤول" required>
+                    </div>
+                    <div class="field-group">
+                        <label>رقم الجوال</label>
+                        <input type="tel" name="الجوال" placeholder="05xxxxxxxx" required>
+                    </div>
+                    <div class="field-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" name="الايميل" placeholder="example@company.com">
+                    </div>
+                </div>
+
+                <div class="form-title">تفاصيل الكوادر المطلوبة</div>
+                <div class="input-grid">
+                    <div class="field-group">
+                        <label>العدد المطلوب</label>
+                        <input type="number" name="العدد" placeholder="مثال: 10" required>
+                    </div>
+                    <div class="field-group">
+                        <label>الجنسية المفضلة</label>
+                        <select name="الجنسية" required>
+                            <option value="">اختر من القائمة...</option>
+                            <option value="توطين">كوادر سعودية (توطين)</option>
+                            <option value="عربية">جنسيات عربية</option>
+                            <option value="آسيوية">جنسيات آسيوية</option>
+                            <option value="متعدد">متعدد الجنسيات</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label>نوع العقد</label>
+                        <select name="نوع_العقد" required>
+                            <option value="">اختر نوع التعاقد...</option>
+                            <option value="توريد">عقود توريد واستقطاب</option>
+                            <option value="تشغيل">تشغيل وصيانة</option>
+                            <option value="مؤقت">عقود مؤقتة / مشاريع</option>
+                            <option value="إعارة">إعارة عمالة</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label>مدة التعاقد</label>
+                        <select name="المدة" required>
+                            <option value="">حدد المدة المطلوبة...</option>
+                            <option value="سنة">سنة واحدة</option>
+                            <option value="سنتين">سنتين</option>
+                            <option value="أكثر">أكثر من سنتين</option>
+                            <option value="مشروع">مرتبط بمدة المشروع</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label>ملاحظات إضافية أو شروط خاصة</label>
+                    <textarea name="ملاحظات" rows="4" placeholder="اكتب هنا أي تفاصيل أو مهارات خاصة مطلوبة..."></textarea>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn-submit">تقديم الطلب لإدارة العقود</button>
+            </form>
+        </div>
+
+        <div id="successMessage">
+            <div style="font-size: 40px; margin-bottom: 10px;">✅</div>
+            تم إرسال طلبكم بنجاح!
+            <p style="font-size: 16px; font-weight: normal; color: #555; margin-top: 10px;">
+                فريق رمز الاعتماد سيقوم بمراجعة طلبكم والتواصل معكم قريباً.
+            </p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 جميع الحقوق محفوظة - رمز الاعتماد لحلول الكوادر البشرية</p>
+</footer>
+
+<script>
+    const form = document.getElementById('orderForm');
+    const successMsg = document.getElementById('successMessage');
+    const wrapper = document.getElementById('formWrapper');
+    const btn = document.getElementById('submitBtn');
+
+    form.addEventListener("submit", e => {
+        e.preventDefault();
+        btn.innerText = "جاري الإرسال...";
+        btn.disabled = true;
+
+        fetch('https://sheetdb.io/api/v1/av5fk1a9knh6y', {
+            method: 'POST',
+            body: new FormData(form),
+        })
+        .then(res => res.json())
+        .then(data => {
+            wrapper.style.display = 'none';
+            successMsg.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        })
+        .catch(err => {
+            alert("نعتذر، حدث خطأ أثناء الإرسال. يرجى التحقق من الاتصال والمحاولة مرة أخرى.");
+            btn.innerText = "تقديم الطلب لإدارة العقود";
+            btn.disabled = false;
+        });
+    });
+</script>
+
+</body>
+</html>

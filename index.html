@@ -25,7 +25,7 @@ body {
     background-attachment: fixed;
 }
 
-/* --- تصميم الهيدر والشعار الإبداعي --- */
+/* --- الهيدر والشعار --- */
 nav {
     background-color: var(--green);
     display: flex;
@@ -33,6 +33,9 @@ nav {
     align-items: center;
     padding: 15px 40px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .logo {
@@ -55,14 +58,10 @@ nav {
     overflow: hidden;
 }
 
-/* تأثير اللمعان المتحرك على الأيقونة */
 .logo-container::after {
     content: '';
     position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
+    top: -50%; left: -50%; width: 200%; height: 200%;
     background: linear-gradient(45deg, transparent, rgba(255,255,255,0.4), transparent);
     transform: rotate(45deg);
     animation: shine 4s infinite;
@@ -80,12 +79,6 @@ nav {
     z-index: 1;
 }
 
-.logo-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.2;
-}
-
 .brand-name {
     font-size: 24px;
     font-weight: 700;
@@ -95,17 +88,11 @@ nav {
     -webkit-text-fill-color: transparent;
 }
 
-.brand-tagline {
-    font-size: 10px;
-    font-weight: 400;
-    color: var(--gold);
-    letter-spacing: 1px;
-}
-
 nav ul {
     list-style: none;
     display: flex;
     gap: 25px;
+    margin: 0;
 }
 
 nav ul li a {
@@ -115,9 +102,7 @@ nav ul li a {
     transition: 0.3s;
 }
 
-nav ul li a:hover {
-    color: var(--gold);
-}
+nav ul li a:hover { color: var(--gold); }
 
 /* --- Hero --- */
 .hero {
@@ -131,14 +116,14 @@ nav ul li a:hover {
 }
 
 .hero h1 { font-size: 42px; margin-bottom: 10px; }
+.hero p { font-size: 18px; color: var(--gold); }
 
-/* --- Sections & Cards --- */
+/* --- قسم الخدمة الموحدة --- */
 .section { padding: 60px 20px; text-align: center; }
 
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 30px;
+.cards-container {
+    display: flex;
+    justify-content: center;
     padding: 20px;
     max-width: 1200px;
     margin: 0 auto;
@@ -146,34 +131,72 @@ nav ul li a:hover {
 
 .card {
     background: white;
-    border-radius: 15px;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    padding: 40px;
     transition: 0.3s;
+    max-width: 800px;
+    width: 100%;
+    border-bottom: 5px solid var(--gold);
 }
 
 .card:hover { transform: translateY(-5px); }
 
 .card img {
     width: 100%;
-    height: 200px;
+    height: 380px;
     object-fit: cover;
-    border-radius: 12px;
-    margin-bottom: 15px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.card h3 {
+    color: var(--green);
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.card p {
+    font-size: 19px;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 30px;
 }
 
 .btn {
-    margin-top: 15px;
     display: inline-block;
-    padding: 12px 25px;
+    padding: 16px 50px;
     background-color: var(--green);
     color: white;
     text-decoration: none;
-    border-radius: 8px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 20px;
     transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(31,61,43,0.3);
 }
 
-.btn:hover { background-color: #2c573d; }
+.btn:hover {
+    background-color: var(--gold);
+    color: var(--green);
+    transform: scale(1.05);
+}
+
+/* --- ساعات العمل --- */
+.status-section {
+    background-color: rgba(255, 255, 255, 0.6);
+    border-top: 1px solid var(--gold);
+    padding: 50px 20px;
+}
+
+#status-badge {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    border: 2px solid;
+}
 
 footer {
     background-color: var(--green);
@@ -181,14 +204,13 @@ footer {
     text-align: center;
     padding: 25px;
 }
-
 </style>
 </head>
 
 <body>
 
 <nav>
-    <div class="logo">
+    <a href="index.html" class="logo">
         <div class="logo-container">
             <svg class="logo-icon-svg" viewBox="0 0 24 24">
                 <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M15,16L11,20L8,17L9.4,15.6L11,17.2L13.6,14.6L15,16M13,9V3.5L18.5,9H13Z" />
@@ -196,69 +218,48 @@ footer {
         </div>
         <div class="logo-text">
             <span class="brand-name">رمز الاعتماد</span>
-            <span class="brand-tagline">لحلول الكوادر البشرية</span>
         </div>
-    </div>
+    </a>
 
     <ul>
         <li><a href="about.html">من نحن</a></li>
-        <li><a href="employees.html">الموظفين</a></li>
-        <li><a href="contracts.html">العقود</a></li>
+        <li><a href="b2b.html">خدمات الأعمال</a></li>
     </ul>
 </nav>
 
 <section class="hero">
     <h1>هنا تجد الكوادر التي تحقق مشروعك</h1>
-    <p>نربطك بالخبرات المتخصصة ونوفر لك الحلول البشرية التي تضمن تنفيذ أعمالك بكفاءة واحترافية عالية</p>
+    <p>نعمل على تمكين الشركات بتقديم أفضل الحلول البشرية وإدارة العقود بمرونة واحترافية</p>
 </section>
 
 <section class="section">
-    <h2>خدماتنا للأفراد والشركات</h2>
-    <div class="cards">
+    <h2>خدمتنا</h2>
+    <div class="cards-container">
         <div class="card">
-            <img src="https://images.unsplash.com/photo-1573497491208-6b1acb260507?auto=format&fit=crop&q=80&w=600">
-            <h3>التقديم للموظفين</h3>
-            <p>التقديم متاح للموظفين الأفراد المتخصصين للانضمام إلى فرص عمل احترافية تناسب مهاراتهم</p>
-            <a href="#" class="btn">تقديم الآن</a>
-        </div>
-
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&q=80&w=600">
-            <h3>إدارة العقود</h3>
-            <p>نوفر فرق عمل متكاملة لتنفيذ مشاريعك مع إدارة العقود بشكل يضمن الجودة والالتزام</p>
-            <a href="#" class="btn">عرض التفاصيل</a>
+            <!-- صورة احترافية تمثل قطاع الأعمال والشركات -->
+            <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&q=80&w=1200">
+            <h3>طلب الموظفين وإدارة عقودهم</h3>
+            <p>
+                منظومة عمل متكاملة مخصصة لقطاع الأعمال، نهدف من خلالها إلى تزويد منشآتكم بالكوادر المؤهلة وتولي مهام إدارة العقود التشغيلية لضمان استمرارية إنتاجيتكم بأعلى المعايير.
+            </p>
+            <!-- تم توجيه الرابط إلى b2b.html -->
+            <a href="b2b.html" class="btn">طلب الخدمة للأعمال</a>
         </div>
     </div>
 </section>
 
-<!-- قسم ساعات العمل بتوقيت السعودية -->
-<section class="section" style="background-color: rgba(255, 255, 255, 0.6); border-top: 1px solid var(--gold);">
-    <h2>أوقات العمل الرسمي</h2>
-    <div style="max-width: 600px; margin: 0 auto;">
-        <div class="card" style="display: flex; align-items: center; justify-content: center; gap: 30px; padding: 40px; border: 1px solid var(--gold);">
-            <div style="font-size: 50px;">⏰</div>
-            <div style="text-align: right;">
-                <h3 style="color: var(--green); margin: 0 0 10px 0;">نحن متاحون لخدمتكم</h3>
-                <p style="margin: 5px 0;"><strong>الأحد - الخميس:</strong> 09:00 صباحاً - 10:00 مساءً</p>
-                <p style="margin: 5px 0; color: #777;"><strong>الجمعة - السبت:</strong> عطلة نهاية الأسبوع</p>
-                
-                <div id="status-badge" style="display:inline-block; margin-top:10px; padding: 6px 18px; border-radius: 20px; font-size: 14px; font-weight: bold; border: 2px solid;">
-                    جاري التحقق...
-                </div>
-                <p style="font-size: 11px; color: #999; margin-top: 5px;">* التوقيت المعتمد: مكة المكرمة</p>
-            </div>
-        </div>
+<section class="status-section">
+    <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+        <h3 style="color: var(--green); font-size: 26px;">أوقات العمل الرسمي</h3>
+        <p style="font-size: 18px;">الأحد - الخميس: 09:00 صباحاً - 10:00 مساءً</p>
+        <div id="status-badge">جاري التحقق...</div>
     </div>
 </section>
 
 <footer>
     <p>© 2026 جميع الحقوق محفوظة - رمز الاعتماد لحلول الكوادر البشرية</p>
-    
-<footer>
-    <p>© 2026 جميع الحقوق محفوظة - رمز الاعتماد لحلول الكوادر البشرية</p>
-    <!-- أضف هذا السطر -->
-    <a href="https://ramzalatimad.com" style="color: var(--gold); text-decoration: none; font-size: 14px;">زيارة موقعنا الرئيسي</a>
 </footer>
+
 <script>
     function updateSaudiStatus() {
         const now = new Date();
@@ -269,16 +270,16 @@ footer {
         const hour = saudiTime.getHours();
         const badge = document.getElementById('status-badge');
 
-        const isWorkDay = (day >= 0 && day <= 4);
+        const isWorkDay = (day >= 0 && day <= 4); 
         const isWorkHour = (hour >= 9 && hour < 22);
 
         if (isWorkDay && isWorkHour) {
-            badge.innerText = "● مفتوح الآن (متاح)";
+            badge.innerText = "● متاحون الآن لخدمتكم";
             badge.style.backgroundColor = "#e8f5e9";
             badge.style.color = "#2e7d32";
             badge.style.borderColor = "#2e7d32";
         } else {
-            badge.innerText = "● مغلق حالياً";
+            badge.innerText = "● خارج أوقات العمل";
             badge.style.backgroundColor = "#ffebee";
             badge.style.color = "#c62828";
             badge.style.borderColor = "#c62828";
